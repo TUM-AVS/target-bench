@@ -28,6 +28,7 @@ If you find our work useful, please give us a star ⭐! Your support drives us t
 
 ## News
 
+- **[2026.11]** 🏆 The [leaderboard](https://target-bench.github.io/#leaderboard) is open to community submissions. See [docs/leaderboard.md](docs/leaderboard.md).
 - **[2026.07]** 🚀 Target-Bench is using [VGGT-Omega](https://vggt-omega.github.io/) as the default evaluation backbone.
 - **[2026.06]** 🎉 Target-Bench is accepted by ECCV 2026 🥳! See you September in Malmö 🇸🇪
 - **[2026.01]** 🔥 We release the training code for fine-tuning world models.
@@ -41,6 +42,7 @@ If you find our work useful, please give us a star ⭐! Your support drives us t
   - [Option B: ModelScope](#option-b-modelscope) <img src="assets/imgs/modelscope.svg" width="16" alt="ModelScope" style="vertical-align: -0.25em;" />
 - [Checkpoint Setup](#checkpoint-setup)
 - [Evaluation](#evaluation)
+- [Leaderboard](#leaderboard)
 - [Fine-tune](#fine-tune)
 - [Citation](#citation)
 
@@ -168,6 +170,10 @@ Results are written to `evaluation_results/`. The main files are:
 - `model_summary_*.csv`
 - `segment_model_results_*.csv`
 - `evaluation_results_*.json`
+
+## Leaderboard
+
+The [leaderboard](https://target-bench.github.io/#leaderboard) is open to community submissions. You submit the generated videos for the 125 evaluation segments, and we re-score them with the pipeline above. See [docs/leaderboard.md](docs/leaderboard.md) for the rules and the submission form.
 
 ## Fine-tune
 

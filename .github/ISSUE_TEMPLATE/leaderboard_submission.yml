@@ -1,0 +1,92 @@
+name: Leaderboard submission
+description: Submit the videos of your model for the Target-Bench leaderboard.
+title: "Leaderboard submission: <entry name>"
+labels: ["leaderboard"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for evaluating on Target-Bench! Please read the [submission guide](https://github.com/TUM-AVS/target-bench/blob/main/docs/leaderboard.md) first.
+
+        You submit **videos**, not scores. We re-score them with the official pipeline and list the re-scored numbers.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry name
+      description: The name to show on the leaderboard.
+      placeholder: My-World-Model
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization or team
+      placeholder: Example University
+    validations:
+      required: true
+  - type: input
+    id: videos
+    attributes:
+      label: Videos
+      description: >
+        Public Hugging Face or ModelScope dataset with the 125 videos, one per evaluation segment,
+        named `<segment>.mp4` (a folder or a single tar/zip archive). If you submit several runs
+        (three with different seeds are recommended), use one folder or archive per run.
+        Please include the commit hash or a checksum of the archive if you can.
+      placeholder: https://huggingface.co/datasets/<user>/<repo>
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Self-reported results
+      description: >
+        Paste your row of `model_summary_*.csv` from `python evaluation/evaluate.py --models <your model>`
+        (VGGT-Omega backbone). Attaching `segment_model_results_*.csv` helps us to find differences quickly.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: >
+        Base model or checkpoint, training data, and how the submitted videos were generated.
+        If you generated several candidates per segment, describe exactly how the submitted one was chosen.
+        If Target-Bench scores were used to choose a checkpoint or hyper-parameters, say so.
+    validations:
+      required: true
+  - type: dropdown
+    id: training
+    attributes:
+      label: Target-Bench data used for training
+      options:
+        - None (zero-shot)
+        - The released Target-Bench fine-tuning dataset
+        - Other (described under Method)
+    validations:
+      required: true
+  - type: input
+    id: candidates
+    attributes:
+      label: Candidates per segment
+      description: Number of videos generated per segment before choosing the submitted one. Use 1 for a single sample.
+      placeholder: "1"
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: Paper, code or project page
+      description: Optional. Shown next to your entry.
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Declarations
+      options:
+        - label: No ground-truth trajectories or ground-truth videos of the evaluation segments were used to generate the submitted videos or to choose among candidates.
+          required: true
+        - label: Each submitted run holds exactly one video per evaluation segment, no run was left out, and every selection step is described above.
+          required: true
+        - label: The maintainers may download and re-score the videos, keep a copy for verification, and publish the re-scored results per segment.
+          required: true
